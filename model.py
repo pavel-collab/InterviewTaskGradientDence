@@ -35,6 +35,7 @@ class GradientDescent:
         GradientDescent.point_distance(self.center_point, self.pointB)
     
     def loss_grad(self):
+        #TODO this artefacts can be imported as a property class arguments, use x_A, x_B, y_A, y_B instead
         x = self.center_point.x
         y = self.center_point.y
         x_1 = self.pointA.x
@@ -42,9 +43,10 @@ class GradientDescent:
         x_2 = self.pointB.x
         y_2 = self.pointB.y
         
-        #TODO: можно привести это выражение
-        grad_x = 2*((x - x_1)**2 + (y - y_1)**2 - (x - x_2)**2 - (y - y_2)**2)*(2*(x - x_1) - 2*(x - x_2)) + 2*(x - x_1) + 2*(x - x_2)
-        grad_y = 2*((x - x_1)**2 + (y - y_1)**2 - (x - x_2)**2 - (y - y_2)**2)*(2*(y - y_1) - 2*(y - y_2)) + 2*(y - y_1) + 2*(y - y_2)
+        dist = GradientDescent.point_distance(self.pointA, self.center_point) - GradientDescent.point_distance(self.pointB, self.center_point)
+        
+        grad_x = 4 * dist * (x_2 - x_1) + 2 * (2*x - x_1 - x_2)
+        grad_y = 4 * dist * (y_2 - y_1) + 2 * (2*y - y_1 - y_2)
         return (grad_x, grad_y)
     
     def solve(self):
